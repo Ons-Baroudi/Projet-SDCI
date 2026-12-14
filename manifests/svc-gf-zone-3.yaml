@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service                 # "un nom fixe devant des pods"
+metadata:
+  name: gf-zone-3             # CHANGÉ : le nom que le capteur utilisera
+  namespace: iot
+spec:
+  selector:
+    app: gf-zone-3            # CHANGÉ : envoie le trafic aux pods qui portent cette étiquette
+  ports:
+  - name: http                # ce nom dit à Istio "c'est du HTTP" → métriques avec codes d'erreur
+    port: 8282                # le port qu'on appelle sur le Service
+    targetPort: 8282          # le port du programme dans le pod

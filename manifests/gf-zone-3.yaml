@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment              # "fais tourner et surveille un programme"
+metadata:
+  name: gf-zone-3             # CHANGÉ : nom de l'objet
+  namespace: iot
+  labels:
+    zone: "3"                 # CHANGÉ : étiquette de zone
+spec:
+  replicas: 1                 # une seule copie de cette gateway
+  selector:
+    matchLabels:
+      app: gf-zone-3          # CHANGÉ : "je gère les pods qui portent cette étiquette"
+  template:                   # le modèle de pod à fabriquer
+    metadata:
+      labels:
+        app: gf-zone-3        # CHANGÉ : doit être identique au selector juste au-dessus
+        zone: "3"             # CHANGÉ : permettra de filtrer les métriques par zone
+    spec:
+      containers:
+      - name: gf
+        image: sdci/gateway:candidate    # même programme que la zone 1
+        imagePullPolicy: Never           # l'image est déjà sur la VM, ne pas la télécharger
+        command: ["node", "gateway.js"]
+        args: ["--local_ip", "0.0.0.0", "--local_port", "8282",
+               "--local_name", "gwf3",                 # CHANGÉ : nom de cette gateway dans l'arbre
+               "--remote_ip", "gi", "--remote_port", "8181",
+               "--remote_name", "gwi"]                 # son parent reste gi, comme pour la zone 1
+        ports:
+        - containerPort: 8282
+        resources:            # NOUVEAU
+          requests:           # place réservée
+            cpu: 50m          # 50 millièmes d'un processeur
+            memory: 64Mi
+          limits:             # plafond
+            cpu: 200m
+            memory: 128Mi

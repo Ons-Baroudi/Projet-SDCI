@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "5"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"device-zone-1","namespace":"iot"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"device-zone-1"}},"template":{"metadata":{"labels":{"app":"device-zone-1","zone":"1"}},"spec":{"containers":[{"args":["--local_ip","0.0.0.0","--local_port","9001","--local_name","dev1","--remote_ip","gf-zone-1","--remote_port","8282","--remote_name","gwf1","--send_period","3000"],"command":["node","device.js"],"image":"sdci/device:candidate","imagePullPolicy":"Never","name":"device"}]}}}}
+  creationTimestamp: "2026-12-09T17:16:38Z"
+  generation: 5
+  name: device-zone-1
+  namespace: iot
+  resourceVersion: "1127984"
+  uid: f1b80c3f-ba31-47c2-adab-c2e0304ac50e
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: device-zone-1
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-12-14T15:01:33Z"
+      labels:
+        app: device-zone-1
+        zone: "1"
+    spec:
+      containers:
+      - args:
+        - --local_ip
+        - 0.0.0.0
+        - --local_port
+        - "9001"
+        - --local_name
+        - dev1
+        - --remote_ip
+        - gf-zone-1
+        - --remote_port
+        - "8282"
+        - --remote_name
+        - gwf1
+        - --send_period
+        - "3000"
+        command:
+        - node
+        - device.js
+        image: sdci/device:official-v0.2.0
+        imagePullPolicy: Never
+        name: device
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-12-09T17:16:39Z"
+    lastUpdateTime: "2026-12-09T17:16:39Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-09T17:16:38Z"
+    lastUpdateTime: "2026-12-14T15:01:38Z"
+    message: ReplicaSet "device-zone-1-6ff5c878bd" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 5
+  readyReplicas: 1
+  replicas: 1
+  terminatingReplicas: 0
+  updatedReplicas: 1

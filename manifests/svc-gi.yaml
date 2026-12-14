@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"gi","namespace":"iot"},"spec":{"ports":[{"name":"http","port":8181,"targetPort":8181}],"selector":{"app":"gi"}}}
+  creationTimestamp: "2026-12-09T17:16:38Z"
+  name: gi
+  namespace: iot
+  resourceVersion: "690880"
+  uid: bccdf820-8f5f-4e3b-8a7e-ce1f4328f870
+spec:
+  clusterIP: 10.43.34.203
+  clusterIPs:
+  - 10.43.34.203
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: http
+    port: 8181
+    protocol: TCP
+    targetPort: 8181
+  selector:
+    app: gi
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

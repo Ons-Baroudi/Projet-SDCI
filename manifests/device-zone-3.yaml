@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: device-zone-3                      # CHANGÉ
+  namespace: iot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: device-zone-3                   # CHANGÉ
+  template:
+    metadata:
+      labels:
+        app: device-zone-3                 # CHANGÉ : identique au selector
+        zone: "3"                          # CHANGÉ
+    spec:
+      containers:
+      - name: device
+        image: sdci/device:official-v0.2.0 # l'image qui fonctionne réellement
+        imagePullPolicy: Never
+        command: ["node", "device.js"]
+        args: ["--local_ip", "0.0.0.0", "--local_port", "9001",
+               "--local_name", "dev3",                 # CHANGÉ : nom du capteur
+               "--remote_ip", "gf-zone-3",             # CHANGÉ : envoie à la gateway de SA zone
+               "--remote_port", "8282",
+               "--remote_name", "gwf3",                # CHANGÉ : nom de cette gateway
+               "--send_period", "3000"]                # 1 donnée toutes les 3 secondes
+        resources:
+          requests:
+            cpu: 20m                       # un capteur consomme très peu
+            memory: 48Mi
+          limits:
+            cpu: 100m
+            memory: 96Mi
