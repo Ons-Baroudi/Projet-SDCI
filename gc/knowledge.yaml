@@ -24,10 +24,10 @@ boucle:
 baseline:
   debit_par_zone_req_s: 0.33   #1donnée par toutes les 3 s par capteur 
   debit_total_gi_req_s: 1.0
-  taux_erreur_pourcent: 5
-  latence_gi_95p_m: 5.7
-  latence_gi_99p_m: 8.7
-  rtt_app1_95p_m: 1.2
+  taux_erreur_pourcent: 2
+  latence_gi_95p_ms: 5.7
+  latence_gi_99p_ms: 8.7
+  rtt_app1_95p_ms: 1.2
   cpu_gi_millicores: 7
   memoire_gi_mi: 71
 
