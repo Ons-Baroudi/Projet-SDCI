@@ -1,36 +1,35 @@
 cible:
-  namespace:iot
+  namespace: iot
   deployment: gi
   service: gi
-  prometheus_url:http://localhost:9090
+  prometheus_url: http://localhost:9090
 
 contrat:
-  timeout_ms:100 #10*8,7
-  seuil_haut_erreur_pourcent:5
+  timeout_ms: 100 #10*8,7
+  seuil_haut_erreur_pourcent: 5
   duree_seuil_haut_s: 30  #depassement doit durer 30 s pour agir 
   seuil_bas_erreur_pourcent: 1
   duree_seuil_bas_s: 60
 
 adaptation:
   replicas_min: 1
-  replicas_max: 3 
-  pas:1 #on ajoute ou supprime 1 réplica à la fois 
+  replicas_max: 3
+  pas: 1 #on ajoute ou supprime 1 réplica à la fois 
   cooldown_s: 60 #attente après une action, le temps que la réplica soit prete
 
-boucle: 
+boucle:
   periode_s: 10 #la boule fait un tour de 10S
   fenetre_calcul: 1m #le taux d'erreur est calculé à la dernière minute 
+
 baseline:
   debit_par_zone_req_s: 0.33   #1donnée par toutes les 3 s par capteur 
-  debit_total_gi_req_s: 1.0 
-  taux_erreur_pourcent:5
-  latence_gi_95p_m: 5,7
-  latence_gi_99p_m: 8,7
-  rtt_app1_95p_m: 1,2
+  debit_total_gi_req_s: 1.0
+  taux_erreur_pourcent: 5
+  latence_gi_95p_m: 5.7
+  latence_gi_99p_m: 8.7
+  rtt_app1_95p_m: 1.2
   cpu_gi_millicores: 7
-  memoire_gi_mi=71
-
-  
+  memoire_gi_mi: 71
 
 
 
